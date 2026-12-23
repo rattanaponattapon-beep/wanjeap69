@@ -72,8 +72,7 @@ const DATA=[
 "K001|ใบกระท่อม (ถุงละ 100 กรัม)|สมุนไพร|20|",
 "K002|ใบกระท่อม (ครึ่งกิโล / 500 กรัม)|สมุนไพร|80|",
 "K003|ใบกระท่อม (1 กิโลกรัม)|สมุนไพร|150|"
-];
-const P=DATA.map(s=>{const a=s.split("|");return{id:a[0],n:a[1],c:a[2],p:Number(a[3]),img:a[4]}});
+];const P=DATA.map(s=>{const a=s.split("|");return{id:a[0],n:a[1],c:a[2],p:Number(a[3]),img:a[4]}});
 let cart={},cat="ทั้งหมด";
 function init(){
 const tabs=document.getElementById("tabs");tabs.innerHTML="";
@@ -96,7 +95,54 @@ const title=document.createElement("div");title.className="title";title.textCont
 const price=document.createElement("div");price.className="price";price.textContent="฿"+x.p;
 info.append(title,price);top.append(img,info);card.appendChild(top);
 if(n===0){
-const b=document.createElement("button");b.className="add-btn";b.textContent="+ ใส่ตะกร้า";b.onclick=()=>chg(x.id,1);card.appendChild(b);
+const btn=document.createElement("button");btn.className="add-btn";btn.textContent="+ ใส่ตะกร้า";btn.onclick=()=>chg(x.id,1);card.appendChild(btn);
 }else{
 const qb=document.createElement("div");qb.className="qty-box";
 const m=document.createElement("button");m.textContent="-";m.onclick=()=>chg(x.id,-1);
+const num=document.createElement("span");num.style.fontWeight="bold";num.textContent=n;
+const p=document.createElement("button");p.textContent="+";p.onclick=()=>chg(x.id,1);
+qb.append(m,num,p);card.appendChild(qb);
+}
+grid.appendChild(card);
+});
+}
+function chg(id,d){const v=(cart[id]||0)+d;if(v<=0)delete cart[id];else cart[id]=v;draw();updCart();}
+function updCart(){
+const items=Object.entries(cart).map(([id,n])=>({item:P.find(x=>x.id===id),n})).filter(x=>x.item);
+const cnt=items.reduce((a,b)=>a+b.n,0),sub=items.reduce((a,b)=>a+b.item.p*b.n,0);
+const bar=document.getElementById("bar");
+if(!cnt){bar.style.display="none";closeCart();return;}
+bar.style.display="flex";
+const del=document.getElementById("shipType").value==="deli";
+const fee=del?(sub>=200?0:30):0,tot=sub+fee;
+document.getElementById("bCount").textContent=cnt+" รายการ";
+document.getElementById("bHint").textContent=sub>=200?"🎉 ส่งฟรีในเขตเทศบาลสตึกแล้ว!":"สั่งเพิ่มอีก ฿"+(200-sub)+" ส่งฟรีในเขตเทศบาลสตึก";
+document.getElementById("bTotal").textContent="฿"+tot;
+document.getElementById("sSub").textContent="฿"+sub;
+document.getElementById("sFee").textContent=fee===0?"ฟรี":"฿"+fee;
+document.getElementById("sGrand").textContent="฿"+tot;
+const cList=document.getElementById("cList");cList.innerHTML="";
+items.forEach(i=>{
+const r=document.createElement("div");r.className="item-row";
+const s=document.createElement("span");s.textContent=i.item.n+" x "+i.n;
+const b=document.createElement("span");b.style.fontWeight="bold";b.textContent="฿"+(i.item.p*i.n);
+r.append(s,b);cList.appendChild(r);
+});
+}
+function openCart(){document.getElementById("modal").style.display="flex"}
+function closeCart(){document.getElementById("modal").style.display="none"}
+function sendLine(){
+const items=Object.entries(cart).map(([id,n])=>{const it=P.find(x=>x.id===id);return "- "+it.n+" x "+n+" = "+(it.p*n)+" บ."}).join("\n");
+const m=document.getElementById("shipType").value==="deli"?"ส่งในเขตเทศบาลสตึก":"รับเองที่หน้าร้าน";
+const info=document.getElementById("cInfo").value||"-";
+const tot=document.getElementById("sGrand").textContent;
+const txt="🛒 ออเดอร์ร้าน หวานเจี๊ยบ69 (Sixnine สตึก)\n"+items+"\n----------------\nวิธีรับ: "+m+"\nลูกค้า: "+info+"\nยอดโอนสุทธิ: "+tot;
+navigator.clipboard.writeText(txt).catch(()=>{});
+alert("คัดลอกออเดอร์แล้ว! กำลังเปิด LINE ร้าน กดวางข้อความและส่งสลิปได้เลยครับ");
+window.open("https://lin.ee","_blank");
+}
+init();
+</script>
+</body>
+</html>
+
