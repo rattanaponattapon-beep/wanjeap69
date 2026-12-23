@@ -6,8 +6,9 @@
 <style>
 *{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#f4f4f5;color:#18181b;padding-bottom:85px}
 header{background:#dc2626;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
-.btn-line{background:#06c755;color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto;gap:6px}
+.btn-line{background:#06c755;color:#fff;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold}
+.btn-adm{background:rgba(0,0,0,.3);color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer}
 .promo{background:#facc15;color:#000;text-align:center;font-size:12px;font-weight:bold;padding:6px}
 .wrap{max-width:900px;margin:auto;padding:12px}
 input,select{width:100%;padding:10px;border:1px solid #d4d4d8;border-radius:10px;margin-bottom:8px;font-size:14px}
@@ -23,18 +24,19 @@ input,select{width:100%;padding:10px;border:1px solid #d4d4d8;border-radius:10px
 .qty-box button{background:#dc2626;color:#fff;border:none;width:26px;height:26px;border-radius:6px;font-weight:bold;cursor:pointer}
 .bar{position:fixed;bottom:12px;left:12px;right:12px;max-width:876px;margin:auto;background:#18181b;color:#fff;padding:12px 16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:20}
-.box{background:#fff;width:100%;max-width:460px;border-radius:16px;padding:16px;max-height:90vh;overflow-y:auto}
+.box{background:#fff;width:100%;max-width:480px;border-radius:16px;padding:16px;max-height:90vh;overflow-y:auto}
 .item-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f4f4f5;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="top"><div><b style="font-size:18px">หวานเจี๊ยบ69 (Sixnine สตึก)</b><div style="font-size:11px;opacity:.9">✅ สินค้าถูกกฎหมาย ผ่านมาตรฐาน อย.</div></div><a href="https://lin.ee" target="_blank" class="btn-line">💬 LINE ร้าน</a></div></header>
+<header><div class="top"><div><b style="font-size:17px">หวานเจี๊ยบ69 (Sixnine สตึก)</b><div style="font-size:11px;opacity:.9">✅ สินค้าถูกกฎหมาย ผ่านมาตรฐาน อย.</div></div><div style="display:flex;gap:6px"><a href="https://lin.ee" target="_blank" class="btn-line">💬 LINE</a><button class="btn-adm" onclick="openAdm()">⚙️ แอดมิน</button></div></div></header>
 <div class="promo">🚚 ส่งฟรีในเขตเทศบาลสตึก เมื่อสั่งครบ 200 บาท! (รับเองที่ร้านฟรี)</div>
 <div class="wrap"><input id="q" oninput="draw()" placeholder="🔍 ค้นหาชื่อสินค้า, รสชาติ..."><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></div>
 <div class="bar" id="bar" style="display:none" onclick="openCart()"><div><b id="bCount">0 รายการ</b> <span id="bHint" style="font-size:11px;color:#facc15;display:block"></span></div><div style="text-align:right"><b id="bTotal" style="font-size:18px;color:#4ade80">฿0</b><span style="font-size:11px;display:block">กดสั่งซื้อ →</span></div></div>
 <div class="modal" id="modal"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>🛒 สรุปรายการสั่งซื้อ</b><button onclick="closeCart()" style="border:none;background:none;font-size:22px;cursor:pointer">&times;</button></div><div id="cList"></div><div style="margin-top:10px"><select id="shipType" onchange="updCart()"><option value="deli">🚚 ส่งในเขตเทศบาลสตึก (ครบ 200.- ส่งฟรี / ไม่ถึง +30.-)</option><option value="pick">🏪 มารับเองที่หน้าร้าน (ฟรี)</option></select><input id="cInfo" placeholder="ชื่อ / เบอร์โทร / ที่อยู่ส่ง หรือเวลามารับ..."></div><div style="font-size:14px;line-height:1.8;border-top:1px solid #eee;padding-top:8px"><div>ค่าสินค้า: <b id="sSub">฿0</b> | ค่าส่ง: <b id="sFee">฿0</b></div><div style="font-size:18px;color:#dc2626">ยอดโอนสุทธิ: <b id="sGrand">฿0</b></div></div><button onclick="sendLine()" style="width:100%;background:#06c755;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:bold;margin-top:10px;cursor:pointer">📋 คัดลอกออเดอร์ & ส่งสลิปใน LINE</button></div></div>
+<div class="modal" id="admModal"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>⚙️ ระบบแอดมิน (PIN: 253411)</b><button onclick="closeAdm()" style="border:none;background:none;font-size:22px;cursor:pointer">&times;</button></div><div id="admLogin"><input type="password" id="pinIn" placeholder="ใส่รหัส PIN แอดมิน"><button onclick="chkPin()" style="width:100%;background:#dc2626;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">เข้าสู่ระบบ</button></div><div id="admBody" style="display:none"><div style="background:#f4f4f5;padding:10px;border-radius:10px;margin-bottom:10px"><input id="aId" placeholder="รหัสสินค้า (เช่น P001)"><input id="aName" placeholder="ชื่อสินค้า + รสชาติ + ขนาด"><input id="aCat" placeholder="หมวดหมู่"><input type="number" id="aPrice" placeholder="ราคา (บาท)"><input type="file" id="aFile" accept="image/*"><button onclick="saveItem()" style="width:100%;background:#18181b;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">💾 บันทึกสินค้า & รูปภาพ</button></div><div id="admList"></div></div></div></div>
 <script>
-const DATA=[
+const DEF=[
 "P001|ไซรัป Sixnine ฝาเงิน (60 ml)|ไซรัปเข้มข้น|55|954681654_2157150804937859_7016374222398731367_n.webp",
 "P002|ไซรัป Sixnine ฝาแดง (60 ml)|ไซรัปเข้มข้น|55|956056934_1473312430958924_5126187939250557520_n.webp",
 "P003|ไซรัป Sixnine ฝาแดง (แกลลอน)|แกลลอน|500|957926172_1851034999564898_1086474585839988608_n.webp",
@@ -72,7 +74,7 @@ const DATA=[
 "K001|ใบกระท่อม (ถุงละ 100 กรัม)|สมุนไพร|20|",
 "K002|ใบกระท่อม (ครึ่งกิโล / 500 กรัม)|สมุนไพร|80|",
 "K003|ใบกระท่อม (1 กิโลกรัม)|สมุนไพร|150|"
-];const P=DATA.map(s=>{const a=s.split("|");return{id:a[0],n:a[1],c:a[2],p:Number(a[3]),img:a[4]}});
+];let P=JSON.parse(localStorage.getItem("w69_db"))||DEF.map(s=>{const a=s.split("|");return{id:a[0],n:a[1],c:a[2],p:Number(a[3]),img:a[4]}});
 let cart={},cat="ทั้งหมด";
 function init(){
 const tabs=document.getElementById("tabs");tabs.innerHTML="";
@@ -89,7 +91,9 @@ P.filter(x=>(cat==="ทั้งหมด"||x.c===cat)&&x.n.toLowerCase().includ
 const n=cart[x.id]||0;
 const card=document.createElement("div");card.className="card";
 const top=document.createElement("div");
-const img=document.createElement("img");img.src=x.img?"./"+x.img:"";img.onerror=()=>{img.style.opacity="0.25"};
+const img=document.createElement("img");
+if(x.img){img.src=x.img.startsWith("data:")?x.img:"./"+x.img;}
+img.onerror=()=>{if(!img.dataset.tried&&x.img&&!x.img.startsWith("data:")){img.dataset.tried="1";img.src="./รูปสินค้า/"+x.img;}else{img.style.opacity="0.25";}};
 const info=document.createElement("div");info.className="info";
 const title=document.createElement("div");title.className="title";title.textContent=x.n;
 const price=document.createElement("div");price.className="price";price.textContent="฿"+x.p;
@@ -140,6 +144,32 @@ const txt="🛒 ออเดอร์ร้าน หวานเจี๊ยบ
 navigator.clipboard.writeText(txt).catch(()=>{});
 alert("คัดลอกออเดอร์แล้ว! กำลังเปิด LINE ร้าน กดวางข้อความและส่งสลิปได้เลยครับ");
 window.open("https://lin.ee","_blank");
+}
+function openAdm(){document.getElementById("admModal").style.display="flex"}
+function closeAdm(){document.getElementById("admModal").style.display="none"}
+function chkPin(){if(document.getElementById("pinIn").value==="253411"){document.getElementById("admLogin").style.display="none";document.getElementById("admBody").style.display="block";drawAdm();}else{alert("PIN ไม่ถูกต้อง");}}
+function drawAdm(){
+const box=document.getElementById("admList");box.innerHTML="";
+P.forEach((x,idx)=>{
+const r=document.createElement("div");r.className="item-row";
+const t=document.createElement("span");t.textContent="["+x.id+"] "+x.n+" (฿"+x.p+")";
+const ed=document.createElement("button");ed.textContent="แก้ไข/ใส่รูป";ed.style.cssText="background:#f59e0b;color:#fff;border:none;padding:4px 8px;border-radius:6px;cursor:pointer";
+ed.onclick=()=>{document.getElementById("aId").value=x.id;document.getElementById("aName").value=x.n;document.getElementById("aCat").value=x.c;document.getElementById("aPrice").value=x.p;};
+r.append(t,ed);box.appendChild(r);
+});
+}
+function saveItem(){
+const id=document.getElementById("aId").value.trim(),n=document.getElementById("aName").value.trim(),c=document.getElementById("aCat").value.trim()||"ทั่วไป",p=Number(document.getElementById("aPrice").value)||0,f=document.getElementById("aFile");
+if(!id||!n)return alert("กรอกรหัสและชื่อสินค้า");
+const done=(imgData)=>{
+const idx=P.findIndex(x=>x.id===id);
+const oldImg=idx>=0?P[idx].img:"";
+const obj={id,n,c,p,img:imgData||oldImg};
+if(idx>=0)P[idx]=obj;else P.push(obj);
+localStorage.setItem("w69_db",JSON.stringify(P));
+drawAdm();init();alert("บันทึกเรียบร้อย!");
+};
+if(f.files&&f.files[0]){const rd=new FileReader();rd.onload=e=>done(e.target.result);rd.readAsDataURL(f.files[0]);}else{done("");}
 }
 init();
 </script>
