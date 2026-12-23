@@ -1,169 +1,105 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>หวานเจี๊ยบ69 (Sixnine สตึก) - สั่งซื้อออนไลน์ 24 ชม.</title>
-  <script src="https://tailwindcss.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    body { font-family: 'Prompt', sans-serif; background-color: #f8fafc; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>หวานเจี๊ยบ69 (Sixnine สตึก)</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#f4f4f5;color:#18181b;padding-bottom:80px}
+header{background:#dc2626;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
+.btn-line{background:#06c755;color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold}
+.promo{background:#facc15;color:#000;text-align:center;font-size:12px;font-weight:bold;padding:6px}
+.wrap{max-width:900px;margin:auto;padding:12px}
+input,select{width:100%;padding:10px;border:1px solid #d4d4d8;border-radius:10px;margin-bottom:8px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.tab{background:#fff;border:1px solid #d4d4d8;padding:6px 14px;border-radius:20px;font-size:12px;white-space:nowrap;cursor:pointer}
+.tab.active{background:#dc2626;color:#fff;border-color:#dc2626;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;flex-direction:column;justify-content:space-between}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#e4e4e7}
+.info{padding:8px}.title{font-size:13px;font-weight:bold;min-height:34px;line-height:1.3}.price{color:#dc2626;font-weight:bold;font-size:15px;margin-top:4px}
+.add-btn{width:100%;background:#dc2626;color:#fff;border:none;padding:8px;font-weight:bold;cursor:pointer;font-size:13px}
+.qty-box{display:flex;justify-content:space-between;align-items:center;background:#fee2e2;padding:4px 8px}
+.qty-box button{background:#dc2626;color:#fff;border:none;width:26px;height:26px;border-radius:6px;font-weight:bold;cursor:pointer}
+.bar{position:fixed;bottom:12px;left:12px;right:12px;max-width:876px;margin:auto;background:#18181b;color:#fff;padding:12px 16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:20}
+.box{background:#fff;width:100%;max-width:460px;border-radius:16px;padding:16px;max-height:90vh;overflow-y:auto}
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f4f4f5;font-size:13px}
+</style>
 </head>
-<body class="text-slate-800 pb-24">
-
-  <!-- Header -->
-  <header class="bg-gradient-to-r from-rose-600 to-red-700 text-white sticky top-0 z-40 shadow-md">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
-      <div>
-        <h1 class="text-xl font-bold tracking-tight">หวานเจี๊ยบ69 <span class="text-sm font-normal bg-white/20 px-2 py-0.5 rounded-full">Sixnine สตึก</span></h1>
-        <p class="text-xs text-rose-100 mt-0.5">✅ สินค้าถูกต้องตามกฎหมาย ผ่านมาตรฐาน อย.</p>
-      </div>
-      <button onclick="openAdminModal()" class="text-xs bg-black/25 hover:bg-black/40 px-3 py-1.5 rounded-lg transition">
-        ⚙️ แอดมิน
-      </button>
-    </div>
-    <!-- Promo Banner -->
-    <div class="bg-amber-400 text-slate-900 text-xs font-semibold text-center py-1.5 px-2">
-      🚚 ส่งฟรีในเขตเทศบาลสตึก เมื่อสั่งครบ 200 บาท! (รับเองที่ร้านฟรีไม่มีขั้นต่ำ)
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 pt-4">
-    <!-- Search & Category Filter -->
-    <div class="mb-4 space-y-3">
-      <input type="text" id="searchInput" oninput="renderProducts()" placeholder="🔍 ค้นหาชื่อสินค้า, รสชาติ..." 
-        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm">
-      
-      <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <!-- Categories injected by JS -->
-      </div>
-    </div>
-
-    <!-- Product Grid -->
-    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-      <!-- Products injected by JS -->
-    </div>
-  </main>
-
-  <!-- Floating Cart Bar -->
-  <div id="cartBar" onclick="openCartModal()" class="hidden fixed bottom-4 left-4 right-4 max-w-4xl mx-auto bg-slate-900 text-white p-3.5 rounded-2xl shadow-xl flex justify-between items-center cursor-pointer z-40 hover:bg-slate-800 transition">
-    <div class="flex items-center gap-3">
-      <span id="cartCountBadge" class="bg-rose-600 text-white font-bold px-2.5 py-1 rounded-xl text-sm">0</span>
-      <div>
-        <div class="text-sm font-medium">ดูตะกร้าสินค้า</div>
-        <div id="freeShipHint" class="text-xs text-amber-300"></div>
-      </div>
-    </div>
-    <div class="text-right">
-      <span id="cartTotalBar" class="text-lg font-bold text-emerald-400">฿0</span>
-      <span class="text-xs block text-slate-300">กดเพื่อสั่งซื้อ →</span>
-    </div>
-  </div>
-
-  <!-- Cart & Checkout Modal -->
-  <div id="cartModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="p-4 border-b flex justify-between items-center bg-slate-50">
-        <h2 class="font-bold text-lg">🛒 สรุปรายการสั่งซื้อ</h2>
-        <button onclick="closeCartModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
-      </div>
-      
-      <div class="p-4 overflow-y-auto space-y-4 flex-1">
-        <div id="cartItemsList" class="space-y-2.5"></div>
-
-        <!-- Delivery Option -->
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-          <label class="block text-sm font-semibold text-slate-700">รูปแบบการรับสินค้า</label>
-          <select id="deliveryMethod" onchange="updateCartUI()" class="w-full p-2.5 rounded-lg border bg-white text-sm">
-            <option value="delivery">🚚 จัดส่งในเขตเทศบาลสตึก (ครบ 200.- ส่งฟรี / ไม่ถึง +30.-)</option>
-            <option value="pickup">🏪 มารับเองที่หน้าร้าน (ฟรีไม่มีขั้นต่ำ)</option>
-          </select>
-          <input type="text" id="customerInfo" placeholder="ระบุชื่อ / เบอร์โทร / จุดส่ง หรือเวลามารับ..." 
-            class="w-full p-2.5 rounded-lg border bg-white text-sm">
-        </div>
-
-        <!-- Summary Totals -->
-        <div class="border-t pt-3 space-y-1 text-sm">
-          <div class="flex justify-between text-slate-600"><span>ค่าสินค้า</span><span id="subTotalText">฿0</span></div>
-          <div class="flex justify-between text-slate-600"><span>ค่าจัดส่ง</span><span id="shippingText">฿0</span></div>
-          <div class="flex justify-between font-bold text-lg text-slate-900 pt-1"><span>ยอดโอนสุทธิ</span><span id="grandTotalText" class="text-rose-600">฿0</span></div>
-        </div>
-
-        <!-- Payment & LINE Instruction -->
-        <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl text-center space-y-2">
-          <p class="text-xs text-emerald-800 font-medium">1. กดคัดลอกรายการสั่งซื้อด้านล่าง<br>2. กดปุ่มส่งเข้า LINE ร้าน เพื่อแจ้งสลิปโอนเงิน</p>
-          <button onclick="copyOrderAndOpenLine()" class="w-full bg-[#06C755] hover:bg-[#05b34c] text-white font-bold py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
-            <span>คัดลอกออเดอร์ & ส่งสลิปใน LINE</span>
-          </button>
-          <a href="https://lin.ee/NinxwjI3" target="_blank" class="inline-block text-xs text-emerald-700 underline mt-1">
-            หรือกดที่นี่เพื่อเปิด LINE ร้านโดยตรง (lin.ee/NinxwjI3)
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Admin Modal -->
-  <div id="adminModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-2xl rounded-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="p-4 border-b flex justify-between items-center bg-slate-900 text-white">
-        <h2 class="font-bold">⚙️ ระบบจัดการหลังบ้าน (หวานเจี๊ยบ69)</h2>
-        <button onclick="closeAdminModal()" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-      
-      <div id="adminLoginBox" class="p-6 text-center space-y-3">
-        <p class="text-sm text-slate-600">กรุณาใส่รหัส PIN ผู้ดูแลร้าน</p>
-        <input type="password" id="adminPinInput" placeholder="รหัส PIN" class="border p-2.5 rounded-xl text-center text-lg tracking-widest w-48">
-        <div>
-          <button onclick="verifyAdminPin()" class="bg-rose-600 text-white px-6 py-2 rounded-xl font-medium">เข้าสู่ระบบ</button>
-        </div>
-      </div>
-
-      <div id="adminPanelBox" class="hidden p-4 overflow-y-auto space-y-4 flex-1">
-        <div class="bg-slate-50 p-3 rounded-xl border space-y-2">
-          <h3 class="font-semibold text-sm">เพิ่ม / แก้ไขสินค้า & อัปโหลดรูปจากเครื่อง</h3>
-          <div class="grid grid-cols-2 gap-2 text-sm">
-            <input type="text" id="pId" placeholder="รหัส (เช่น P005)" class="border p-2 rounded-lg">
-            <input type="text" id="pCat" placeholder="หมวดหมู่ (เช่น ไซรัปเข้มข้น)" class="border p-2 rounded-lg">
-            <input type="text" id="pName" placeholder="ชื่อสินค้า + รสชาติ + ขนาด" class="border p-2 rounded-lg col-span-2">
-            <input type="number" id="pPrice" placeholder="ราคา (บาท)" class="border p-2 rounded-lg">
-            <input type="number" id="pStock" placeholder="จำนวนสต็อก" class="border p-2 rounded-lg">
-            <div class="col-span-2">
-              <label class="text-xs text-slate-500 block mb-1">เลือกรูปสินค้าจากโฟลเดอร์ในเครื่อง:</label>
-              <input type="file" id="pImageFile" accept="image/*" class="text-xs w-full">
-            </div>
-          </div>
-          <button onclick="saveProductAdmin()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-sm font-medium hover:bg-slate-800">
-            + บันทึกสินค้าลงหน้าร้าน
-          </button>
-        </div>
-
-        <div>
-          <h3 class="font-semibold text-sm mb-2">รายการสินค้าทั้งหมดในระบบ (<span id="adminTotalCount">0</span>)</h3>
-          <div id="adminProductList" class="space-y-2 text-xs"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const ADMIN_PIN = "253411";
-    const LINE_URL = "https://lin.ee/NinxwjI3";
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmEanH4FpoQuTl60ruBUUArlUA2wbPryBmi0lXc6gI0_SyXOnvSW6V4UcXbH-uRl2j/exec";
-
-    const DEFAULT_PRODUCTS = [
-      { id: "P001", name: "ไซรัป Sixnine ฝาเงิน (60 ml)", category: "ไซรัปเข้มข้น", price: 55, stock: 800, image: "" },
-      { id: "P002", name: "ไซรัป Sixnine ฝาแดง (60 ml)", category: "ไซรัปเข้มข้น", price: 55, stock: 300, image: "" },
-      { id: "P003", name: "ไซรัป Sixnine ฝาแดง (แกลลอน)", category: "แกลลอน", price: 500, stock: 5, image: "" },
-      { id: "P004", name: "ไซรัป Sixnine ฝาเงิน (แกลลอน)", category: "แกลลอน", price: 500, stock: 5, image: "" },
-      { id: "H001", name: "HIPPO Kratom Blackshot", category: "สารสกัดสมุนไพร", price: 100, stock: 30, image: "" },
-      { id: "H002", name: "ไซรัป Mie ฝาแดง (60 ml)", category: "ไซรัปเข้มข้น", price: 60, stock: 5, image: "" },
-      { id: "H003", name: "ไซรัป Mie 5 ดาว (60 ml)", category: "ไซรัปเข้มข้น", price: 60, stock: 5, image: "" },
-      { id: "H004", name: "ไซรัป Thunder โยเกิร์ต (60 ml)", category: "ไซรัปเข้มข้น", price: 60, stock: 10, image: "" },
-      { id: "H005", name: "ไซรัป Thunder องุ่น (60 ml)", category: "ไซรัปเข้มข้น", price: 60, stock: 20, image: "" },
-      { id: "H006", name: "ไซรัป Thunder แอปเปิ้ล (60 ml)", category: "ไซรัปเข้มข้น", price: 60, stock: 20, image: "" },
-      { id: "H007", name: "ไซรัป Thunder สตรอว์เบอร์รี (60 ml)", category: "ไซรัปเข้มข้น", price: 60, stock: 10, image: "" },
+<body>
+<header><div class="top"><div><b style="font-size:18px">หวานเจี๊ยบ69 (Sixnine สตึก)</b><div style="font-size:11px;opacity:.9">✅ สินค้าถูกกฎหมาย ผ่านมาตรฐาน อย.</div></div><a href="https://lin.ee/NinxwjI3" target="_blank" class="btn-line">💬 LINE ร้าน</a></div></header>
+<div class="promo">🚚 ส่งฟรีในเขตเทศบาลสตึก เมื่อสั่งครบ 200 บาท! (รับเองที่ร้านฟรี)</div>
+<div class="wrap">
+<input id="q" oninput="draw()" placeholder="🔍 ค้นหาชื่อสินค้า, รสชาติ...">
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</div>
+<div class="bar" id="bar" style="display:none" onclick="openCart()">
+<div><b id="bCount">0 รายการ</b> <span id="bHint" style="font-size:11px;color:#facc15;display:block"></span></div>
+<div style="text-align:right"><b id="bTotal" style="font-size:18px;color:#4ade80">฿0</b><span style="font-size:11px;display:block">กดสั่งซื้อ →</span></div>
+</div>
+<div class="modal" id="modal"><div class="box">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>🛒 สรุปรายการสั่งซื้อ</b><button onclick="closeCart()" style="border:none;background:none;font-size:22px;cursor:pointer">&times;</button></div>
+<div id="cList"></div>
+<div style="margin-top:10px">
+<select id="shipType" onchange="updCart()"><option value="deli">🚚 ส่งในเขตเทศบาลสตึก (ครบ 200.- ส่งฟรี / ไม่ถึง +30.-)</option><option value="pick">🏪 มารับเองที่หน้าร้าน (ฟรี)</option></select>
+<input id="cInfo" placeholder="ชื่อ / เบอร์โทร / ที่อยู่ส่ง หรือเวลามารับ...">
+</div>
+<div style="font-size:14px;line-height:1.8;border-top:1px solid #eee;padding-top:8px">
+<div>ค่าสินค้า: <b id="sSub">฿0</b> | ค่าส่ง: <b id="sFee">฿0</b></div>
+<div style="font-size:18px;color:#dc2626">ยอดโอนสุทธิ: <b id="sGrand">฿0</b></div>
+</div>
+<button onclick="sendLine()" style="width:100%;background:#06c755;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:bold;margin-top:10px;cursor:pointer">📋 คัดลอกออเดอร์ & ส่งสลิปใน LINE</button>
+</div></div>
+<script>
+const P=[
+{id:"P001",n:"ไซรัป Sixnine ฝาเงิน (60 ml)",c:"ไซรัปเข้มข้น",p:55,img:"954681654_2157150804937859_7016374222398731367_n.webp"},
+{id:"P002",n:"ไซรัป Sixnine ฝาแดง (60 ml)",c:"ไซรัปเข้มข้น",p:55,img:"956056934_1473312430958924_5126187939250557520_n.webp"},
+{id:"P003",n:"ไซรัป Sixnine ฝาแดง (แกลลอน)",c:"แกลลอน",p:500,img:"957926172_1851034999564898_1086474585839988608_n.webp"},
+{id:"P004",n:"ไซรัป Sixnine ฝาเงิน (แกลลอน)",c:"แกลลอน",p:500,img:"954630489_1689746809368200_1103742249683785372_n.webp"},
+{id:"H001",n:"HIPPO Kratom Blackshot",c:"สารสกัดสมุนไพร",p:100,img:"957154136_1892386521792831_8571752604769349045_n.webp"},
+{id:"H002",n:"ไซรัป Mie ฝาแดง (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"957156045_2502968607172563_2975117580554811761_n.webp"},
+{id:"H003",n:"ไซรัป Mie 5 ดาว (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"964699861_1205360998606540_8676124065120329432_n.webp"},
+{id:"H004",n:"ไซรัป Thunder โยเกิร์ต (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"958084341_1153206190938062_5574789699705282338_n.webp"},
+{id:"H005",n:"ไซรัป Thunder องุ่น (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"958775134_2272332183344370_25753117165424763_n.webp"},
+{id:"H006",n:"ไซรัป Thunder แอปเปิ้ล (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"957156185_991719073787078_7913832687242651430_n.webp"},
+{id:"H007",n:"ไซรัป Thunder สตรอว์เบอร์รี (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"957979465_2213035412632773_706797460764145123_n.webp"},
+{id:"H008",n:"ไซรัป Thunder ลิ้นจี่ (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"958207084_1455242043357777_3447413030200019801_n.webp"},
+{id:"H009",n:"ไซรัป Thunder สับปะรด (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"955486571_1928039218365903_1341365525911939599_n.webp"},
+{id:"H010",n:"ไซรัป Thunder น้ำผึ้งมะนาว (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"956293103_2327806308616779_8311749987878592464_n.webp"},
+{id:"H011",n:"ไซรัป Thunder ราสป์เบอร์รี&มะพร้าว",c:"ไซรัปเข้มข้น",p:60,img:"958973111_1833170371810748_6685654825920540274_n.webp"},
+{id:"H012",n:"ไซรัป Thunder ราสป์เบอร์รี (60 ml)",c:"ไซรัปเข้มข้น",p:60,img:"957926200_1146108718203457_7811127727010021684_n.webp"},
+{id:"T001",n:"ติ่งฟง Dingfong โยเกิร์ต (760 ml)",c:"ติ่งฟง Dingfong",p:100,img:"958835665_1848807339658715_7371339542554436266_n.webp"},
+{id:"T002",n:"ติ่งฟง Dingfong น้ำผึ้งมะนาว",c:"ติ่งฟง Dingfong",p:85,img:"957926227_1632100868952416_5882501334457530367_n.webp"},
+{id:"T003",n:"ติ่งฟง Dingfong สตรอว์เบอร์รี",c:"ติ่งฟง Dingfong",p:85,img:"957156163_2673273566478952_5522850035878144771_n.webp"},
+{id:"T004",n:"ติ่งฟง Dingfong สับปะรด",c:"ติ่งฟง Dingfong",p:85,img:"957156104_1188418604046248_4269776920913276756_n.webp"},
+{id:"T005",n:"ติ่งฟง Dingfong องุ่น",c:"ติ่งฟง Dingfong",p:85,img:"957156186_983375164632215_2272961988442242209_n.webp"},
+{id:"T006",n:"ติ่งฟง Dingfong แอปเปิ้ล",c:"ติ่งฟง Dingfong",p:85,img:"952283672_2400497637405121_978305991728883599_n.webp"},
+{id:"T007",n:"ติ่งฟง Dingfong ลิ้นจี่",c:"ติ่งฟง Dingfong",p:85,img:"958277136_1478378613756765_1031054445351134771_n.webp"},
+{id:"T008",n:"ติ่งฟง Dingfong แคนตาลูป",c:"ติ่งฟง Dingfong",p:85,img:"958084291_1167082569484433_3163753554369927277_n.webp"},
+{id:"T009",n:"ติ่งฟง Dingfong บลูเบอร์รี",c:"ติ่งฟง Dingfong",p:85,img:"958084311_1158675676784174_1198510367587328244_n.webp"},
+{id:"T010",n:"ติ่งฟง Dingfong บลูฮาวาย",c:"ติ่งฟง Dingfong",p:85,img:"958277180_3045628022439362_5311863764703613831_n.webp"},
+{id:"T011",n:"ติ่งฟง Dingfong พั้นช์แดง",c:"ติ่งฟง Dingfong",p:85,img:"958747320_2753858028370051_2148733779618744156_n.webp"},
+{id:"T012",n:"ติ่งฟง Dingfong มะม่วง",c:"ติ่งฟง Dingfong",p:80,img:"958280112_1404131124975997_7412485691478657140_n.webp"},
+{id:"T013",n:"ติ่งฟง Dingfong น้ำส้ม",c:"ติ่งฟง Dingfong",p:80,img:"954681668_1696772318911132_5064810647104588423_n.webp"},
+{id:"S001",n:"น้ำหวาน Sixnine โยเกิร์ต",c:"น้ำหวาน",p:50,img:"957869786_1732205618625812_2304865178708021612_n.webp"},
+{id:"S002",n:"น้ำหวาน Sixnine องุ่น",c:"น้ำหวาน",p:50,img:"957154200_1049277741561904_7325201642592144425_n.webp"},
+{id:"S003",n:"น้ำหวาน Sixnine พั้นช์",c:"น้ำหวาน",p:50,img:"954147909_1507132391480731_8904643106054705510_n.webp"},
+{id:"S004",n:"น้ำหวาน Sixnine ลิ้นจี่",c:"น้ำหวาน",p:50,img:"953654124_2389993761835583_4056990117786612880_n.webp"},
+{id:"S005",n:"น้ำหวาน Sixnine ดั้งเดิม",c:"น้ำหวาน",p:50,img:"952324639_1206842252001072_3272562396808134837_n.webp"},
+{id:"K001",n:"ใบกระท่อม (ถุงละ 100 กรัม)",c:"สมุนไพร",p:20,img:""},
+{id:"K002",n:"ใบกระท่อม (ครึ่งกิโล / 500 กรัม)",c:"สมุนไพร",p:80,img:""},
+{id:"K003",n:"ใบกระท่อม (1 กิโลกรัม)",c:"สมุนไพร",p:150,img:""}
+];
+let cart={},cat="ทั้งหมด";
+function init(){
+const cs=["ทั้งหมด",...new Set(P.map(x=>x.c))];
+document.getElementById("tabs").innerHTML=cs.map(c=>`<div class="tab ${cat===c?'active':''}" onclick="cat='${c}';init()">${c}</div>`).join("");
+draw();
+}
+function draw(){
+const k=document.getElementById("q").value.toLowerCase();
+const list=P.filter(x=>(cat==="ทั้งหมด"||x.c===cat)&&x.n.toLowerCase().includes(k));
+document.getElementById("grid").innerHTML=list.map(x=>{
+const n=cart.hasOwnProperty(x.id)?cart[x.id]:0;
