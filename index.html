@@ -74,102 +74,58 @@ const DEF=[
 "K001|ใบกระท่อม (ถุงละ 100 กรัม)|สมุนไพร|20|",
 "K002|ใบกระท่อม (ครึ่งกิโล / 500 กรัม)|สมุนไพร|80|",
 "K003|ใบกระท่อม (1 กิโลกรัม)|สมุนไพร|150|"
-let P=JSON.parse(localStorage.getItem("w69_db"))||DEF.map(s=>{const a=s.split("|");return{id:a[0],n:a[1],c:a[2],p:Number(a[3]),img:a[4]}});
+];let P=JSON.parse(localStorage.getItem("w69_db"))||DEF.map(s=>{const a=s.split("|");return{id:a[0],n:a[1],c:a[2],p:Number(a[3]),img:a[4]}});
 let cart={},cat="ทั้งหมด";
-function init(){
-const tabs=document.getElementById("tabs");tabs.innerHTML="";
-["ทั้งหมด",...new Set(P.map(x=>x.c))].forEach(c=>{
-const d=document.createElement("div");d.className="tab"+(cat===c?" active":"");d.textContent=c;
-d.onclick=()=>{cat=c;init()};tabs.appendChild(d);
-});
-draw();
-}
+function init(){const t=document.getElementById("tabs");t.innerHTML="";["ทั้งหมด",...new Set(P.map(x=>x.c))].forEach(c=>{const d=document.createElement("div");d.className="tab"+(cat===c?" active":"");d.textContent=c;d.onclick=()=>{cat=c;init()};t.appendChild(d)});draw()}
 function draw(){
-const k=document.getElementById("q").value.toLowerCase();
-const grid=document.getElementById("grid");grid.innerHTML="";
+const k=document.getElementById("q").value.toLowerCase(),g=document.getElementById("grid");g.innerHTML="";
 P.filter(x=>(cat==="ทั้งหมด"||x.c===cat)&&x.n.toLowerCase().includes(k)).forEach(x=>{
-const n=cart[x.id]||0;
-const card=document.createElement("div");card.className="card";
-const top=document.createElement("div");
-const img=document.createElement("img");
-if(x.img){img.src=x.img.startsWith("data:")?x.img:"./"+x.img;}
-img.onerror=()=>{if(!img.dataset.tried&&x.img&&!x.img.startsWith("data:")){img.dataset.tried="1";img.src="./รูปสินค้า/"+x.img;}else{img.style.opacity="0.25";}};
+const n=cart[x.id]||0,card=document.createElement("div");card.className="card";
+const top=document.createElement("div"),img=document.createElement("img");
+if(x.img)img.src=x.img.startsWith("data:")?x.img:"./"+x.img;
+img.onerror=()=>{img.style.opacity="0.25"};
 const info=document.createElement("div");info.className="info";
 const title=document.createElement("div");title.className="title";title.textContent=x.n;
 const price=document.createElement("div");price.className="price";price.textContent="฿"+x.p;
 info.append(title,price);top.append(img,info);card.appendChild(top);
-if(n===0){
-const btn=document.createElement("button");btn.className="add-btn";btn.textContent="+ ใส่ตะกร้า";btn.onclick=()=>chg(x.id,1);card.appendChild(btn);
-}else{
-const qb=document.createElement("div");qb.className="qty-box";
-const m=document.createElement("button");m.textContent="-";m.onclick=()=>chg(x.id,-1);
-const num=document.createElement("span");num.style.fontWeight="bold";num.textContent=n;
-const p=document.createElement("button");p.textContent="+";p.onclick=()=>chg(x.id,1);
-qb.append(m,num,p);card.appendChild(qb);
-}
-grid.appendChild(card);
+if(n===0){const b=document.createElement("button");b.className="add-btn";b.textContent="+ ใส่ตะกร้า";b.onclick=()=>chg(x.id,1);card.appendChild(b)}
+else{const qb=document.createElement("div");qb.className="qty-box";const m=document.createElement("button");m.textContent="-";m.onclick=()=>chg(x.id,-1);const num=document.createElement("span");num.style.fontWeight="bold";num.textContent=n;const p=document.createElement("button");p.textContent="+";p.onclick=()=>chg(x.id,1);qb.append(m,num,p);card.appendChild(qb)}
+g.appendChild(card);
 });
 }
-function chg(id,d){const v=(cart[id]||0)+d;if(v<=0)delete cart[id];else cart[id]=v;draw();updCart();}
+function chg(id,d){const v=(cart[id]||0)+d;if(v<=0)delete cart[id];else cart[id]=v;draw();updCart()}
 function updCart(){
 const items=Object.entries(cart).map(([id,n])=>({item:P.find(x=>x.id===id),n})).filter(x=>x.item);
-const cnt=items.reduce((a,b)=>a+b.n,0),sub=items.reduce((a,b)=>a+b.item.p*b.n,0);
-const bar=document.getElementById("bar");
-if(!cnt){bar.style.display="none";closeCart();return;}
-bar.style.display="flex";
-const del=document.getElementById("shipType").value==="deli";
-const fee=del?(sub>=200?0:30):0,tot=sub+fee;
+const cnt=items.reduce((a,b)=>a+b.n,0),sub=items.reduce((a,b)=>a+b.item.p*b.n,0),bar=document.getElementById("bar");
+if(!cnt){bar.style.display="none";closeCart();return}
+bar.style.display="flex";const del=document.getElementById("shipType").value==="deli",fee=del?(sub>=200?0:30):0,tot=sub+fee;
 document.getElementById("bCount").textContent=cnt+" รายการ";
 document.getElementById("bHint").textContent=sub>=200?"🎉 ส่งฟรีในเขตเทศบาลสตึกแล้ว!":"สั่งเพิ่มอีก ฿"+(200-sub)+" ส่งฟรีในเขตเทศบาลสตึก";
-document.getElementById("bTotal").textContent="฿"+tot;
-document.getElementById("sSub").textContent="฿"+sub;
-document.getElementById("sFee").textContent=fee===0?"ฟรี":"฿"+fee;
-document.getElementById("sGrand").textContent="฿"+tot;
+document.getElementById("bTotal").textContent="฿"+tot;document.getElementById("sSub").textContent="฿"+sub;
+document.getElementById("sFee").textContent=fee===0?"ฟรี":"฿"+fee;document.getElementById("sGrand").textContent="฿"+tot;
 const cList=document.getElementById("cList");cList.innerHTML="";
-items.forEach(i=>{
-const r=document.createElement("div");r.className="item-row";
-const s=document.createElement("span");s.textContent=i.item.n+" x "+i.n;
-const b=document.createElement("span");b.style.fontWeight="bold";b.textContent="฿"+(i.item.p*i.n);
-r.append(s,b);cList.appendChild(r);
-});
+items.forEach(i=>{const r=document.createElement("div");r.className="item-row";const s=document.createElement("span");s.textContent=i.item.n+" x "+i.n;const b=document.createElement("span");b.style.fontWeight="bold";b.textContent="฿"+(i.item.p*i.n);r.append(s,b);cList.appendChild(r)});
 }
 function openCart(){document.getElementById("modal").style.display="flex"}
 function closeCart(){document.getElementById("modal").style.display="none"}
 function sendLine(){
 const items=Object.entries(cart).map(([id,n])=>{const it=P.find(x=>x.id===id);return "- "+it.n+" x "+n+" = "+(it.p*n)+" บ."}).join("\n");
-const m=document.getElementById("shipType").value==="deli"?"ส่งในเขตเทศบาลสตึก":"รับเองที่หน้าร้าน";
-const info=document.getElementById("cInfo").value||"-";
-const tot=document.getElementById("sGrand").textContent;
-const txt="🛒 ออเดอร์ร้าน หวานเจี๊ยบ69 (Sixnine สตึก)\n"+items+"\n----------------\nวิธีรับ: "+m+"\nลูกค้า: "+info+"\nยอดโอนสุทธิ: "+tot;
-navigator.clipboard.writeText(txt).catch(()=>{});
-alert("คัดลอกออเดอร์แล้ว! กำลังเปิด LINE ร้าน กดวางข้อความและส่งสลิปได้เลยครับ");
-window.open("https://lin.ee","_blank");
+const m=document.getElementById("shipType").value==="deli"?"ส่งในเขตเทศบาลสตึก":"รับเองที่หน้าร้าน",info=document.getElementById("cInfo").value||"-",tot=document.getElementById("sGrand").textContent;
+navigator.clipboard.writeText("🛒 ออเดอร์ร้าน หวานเจี๊ยบ69 (Sixnine สตึก)\n"+items+"\n----------------\nวิธีรับ: "+m+"\nลูกค้า: "+info+"\nยอดโอนสุทธิ: "+tot).catch(()=>{});
+alert("คัดลอกออเดอร์แล้ว! กำลังเปิด LINE ร้าน");window.open("https://lin.ee","_blank");
 }
 function openAdm(){document.getElementById("admModal").style.display="flex"}
 function closeAdm(){document.getElementById("admModal").style.display="none"}
-function chkPin(){if(document.getElementById("pinIn").value==="253411"){document.getElementById("admLogin").style.display="none";document.getElementById("admBody").style.display="block";drawAdm();}else{alert("รหัสผ่านไม่ถูกต้อง");}}
+function chkPin(){if(document.getElementById("pinIn").value==="253411"){document.getElementById("admLogin").style.display="none";document.getElementById("admBody").style.display="block";drawAdm()}else{alert("รหัสผ่านไม่ถูกต้อง")}}
 function drawAdm(){
 const box=document.getElementById("admList");box.innerHTML="";
-P.forEach((x,idx)=>{
-const r=document.createElement("div");r.className="item-row";
-const t=document.createElement("span");t.textContent="["+x.id+"] "+x.n+" (฿"+x.p+")";
-const ed=document.createElement("button");ed.textContent="แก้ไข/ใส่รูป";ed.style.cssText="background:#f59e0b;color:#fff;border:none;padding:4px 8px;border-radius:6px;cursor:pointer";
-ed.onclick=()=>{document.getElementById("aId").value=x.id;document.getElementById("aName").value=x.n;document.getElementById("aCat").value=x.c;document.getElementById("aPrice").value=x.p;};
-r.append(t,ed);box.appendChild(r);
-});
+P.forEach(x=>{const r=document.createElement("div");r.className="item-row";const t=document.createElement("span");t.textContent="["+x.id+"] "+x.n+" (฿"+x.p+")";const ed=document.createElement("button");ed.textContent="แก้ไข/ใส่รูป";ed.style.cssText="background:#f59e0b;color:#fff;border:none;padding:4px 8px;border-radius:6px;cursor:pointer";ed.onclick=()=>{document.getElementById("aId").value=x.id;document.getElementById("aName").value=x.n;document.getElementById("aCat").value=x.c;document.getElementById("aPrice").value=x.p};r.append(t,ed);box.appendChild(r)});
 }
 function saveItem(){
 const id=document.getElementById("aId").value.trim(),n=document.getElementById("aName").value.trim(),c=document.getElementById("aCat").value.trim()||"ทั่วไป",p=Number(document.getElementById("aPrice").value)||0,f=document.getElementById("aFile");
 if(!id||!n)return alert("กรอกรหัสและชื่อสินค้า");
-const done=(imgData)=>{
-const idx=P.findIndex(x=>x.id===id);
-const oldImg=idx>=0?P[idx].img:"";
-const obj={id,n,c,p,img:imgData||oldImg};
-if(idx>=0)P[idx]=obj;else P.push(obj);
-localStorage.setItem("w69_db",JSON.stringify(P));
-drawAdm();init();alert("บันทึกเรียบร้อย!");
-};
-if(f.files&&f.files[0]){const rd=new FileReader();rd.onload=e=>done(e.target.result);rd.readAsDataURL(f.files[0]);}else{done("");}
+const done=(imgData)=>{const idx=P.findIndex(x=>x.id===id),oldImg=idx>=0?P[idx].img:"",obj={id,n,c,p,img:imgData||oldImg};if(idx>=0)P[idx]=obj;else P.push(obj);localStorage.setItem("w69_db",JSON.stringify(P));drawAdm();init();alert("บันทึกเรียบร้อย!")};
+if(f.files&&f.files[0]){const rd=new FileReader();rd.onload=e=>done(e.target.result);rd.readAsDataURL(f.files[0])}else{done("")}
 }
 init();
 </script>
