@@ -29,7 +29,7 @@ input,select{width:100%;padding:10px;border:1px solid #d4d4d8;border-radius:10px
 </style>
 </head>
 <body>
-<header><div class="top"><div><b style="font-size:17px">หวานเจี๊ยบ69 (Sixnine สตึก)</b><div style="font-size:11px;opacity:.9">✅ สินค้าถูกกฎหมาย ผ่านมาตรฐาน อย.</div></div><div style="display:flex;gap:6px"><a href="https://lin.ee" target="_blank" class="btn-line">💬 LINE</a><button class="btn-adm" onclick="openAdm()">⚙️ แอดมิน</button></div></div></header>
+<header><div class="top"><div><b style="font-size:17px">หวานเจี๊ยบ69 (Sixnine สตึก)</b><div style="font-size:11px;opacity:.9">✅ สินค้าถูกกฎหมาย ผ่านมาตรฐาน อย.</div></div><div style="display:flex;gap:6px"><a href="https://lin.ee"/NinxwjI3 target="_blank" class="btn-line">💬 LINE</a><button class="btn-adm" onclick="openAdm()">⚙️ แอดมิน</button></div></div></header>
 <div class="promo">🚚 ส่งฟรีในเขตเทศบาลสตึก เมื่อสั่งครบ 200 บาท! (รับเองที่ร้านฟรี)</div>
 <div class="wrap"><input id="q" oninput="draw()" placeholder="🔍 ค้นหาชื่อสินค้า, รสชาติ..."><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></div>
 <div class="bar" id="bar" style="display:none" onclick="openCart()"><div><b id="bCount">0 รายการ</b> <span id="bHint" style="font-size:11px;color:#facc15;display:block"></span></div><div style="text-align:right"><b id="bTotal" style="font-size:18px;color:#4ade80">฿0</b><span style="font-size:11px;display:block">กดสั่งซื้อ →</span></div></div>
@@ -112,7 +112,7 @@ function sendLine(){
 const items=Object.entries(cart).map(([id,n])=>{const it=P.find(x=>x.id===id);return "- "+it.n+" x "+n+" = "+(it.p*n)+" บ."}).join("\n");
 const m=document.getElementById("shipType").value==="deli"?"ส่งในเขตเทศบาลสตึก":"รับเองที่หน้าร้าน",info=document.getElementById("cInfo").value||"-",tot=document.getElementById("sGrand").textContent;
 navigator.clipboard.writeText("🛒 ออเดอร์ร้าน หวานเจี๊ยบ69 (Sixnine สตึก)\n"+items+"\n----------------\nวิธีรับ: "+m+"\nลูกค้า: "+info+"\nยอดโอนสุทธิ: "+tot).catch(()=>{});
-alert("คัดลอกออเดอร์แล้ว! กำลังเปิด LINE ร้าน");window.open("https://lin.ee","_blank");
+alert("คัดลอกออเดอร์แล้ว! กำลังเปิด LINE ร้าน");window.open("https://lin.ee/NinxwjI3","_blank");
 }
 function openAdm(){document.getElementById("admModal").style.display="flex"}
 function closeAdm(){document.getElementById("admModal").style.display="none"}
