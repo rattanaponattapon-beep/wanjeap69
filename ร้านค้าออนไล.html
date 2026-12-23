@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ร้าน [ใส่ชื่อร้าน] - สั่งซื้อสินค้าออนไลน์</title>
+  <style>
+    :root {
+      --bg-page: #fdfbf7;
+      --bg-card: #ffffff;
+      --bg-soft: #fff6ed;
+      --brand: #ff6b2b;
+      --brand-hover: #e85617;
+      --brand-light: #ffece3;
+      --mint: #16a34a;
+      --mint-bg: #dcfce7;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border: #f3e8df;
+      --shadow-sm: 0 2px 8px rgba(255, 107, 43, 0.06);
+      --shadow-md: 0 8px 24px rgba(31, 41, 55, 0.08);
+      --shadow-lg: 0 16px 40px rgba(31, 41, 55, 0.16);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, "Sarabun", "Leelawadee UI", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #ff8a4c, #ff6b2b);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(255, 107, 43, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-history {
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-history:hover {
+      background: var(--brand-light);
+    }
+
+    .btn-cart-top {
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(255, 107, 43, 0.25);
+      transition: 0.2s;
+    }
+
+    .btn-cart-top:hover {
+      background: var(--brand-hover);
+    }
+
+    .badge-count {
+      background: #fff;
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Search & Filter */
+    .filter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(255, 107, 43, 0.12);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .category-tabs::-webkit-scrollbar-thumb {
+      background: #e5e7eb;
+      border-radius: 4px;
+    }
+
+    .cat-btn {
+      padding: 7px 16px;
+      border-radius: var(--radius-full);
+      background: #f3f4f6;
+      color: #4b5563;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .cat-btn:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .cat-btn.active {
+      background: var(--brand);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-cat-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #4b5563;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .btn-add {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--brand-light);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .btn-add:hover {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn-add:active {
+      transform: scale(0.95);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #e5e7eb;
+    }
+
+    .empty-icon {
+      font-size: 44px;
+      margin-bottom: 10px;
+    }
+
+    .btn-reset {
+      margin-top: 12px;
+      color: var(--brand);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Mobile Floating Cart Bar */
+    .mobile-cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 35;
+    }
+
+    @media (min-width: 640px) {
+      .mobile-cart-bar {
+        display: none !important;
+      }
+      .hide-mobile {
+        display: inline;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .hide-mobile {
+        display: none;
+      }
+    }
+
+    .mobile-cart-btn {
+      width: 100%;
+      background: var(--brand);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Overlay & Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.5);
+      z-index: 50;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .btn-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-close:hover {
+      color: var(--text-main);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .btn-clear {
+      font-size: 12px;
+      color: #ef4444;
+      font-weight: 500;
+    }
+
+    .btn-clear:hover {
+      text-decoration: underline;
+    }
+
+    /* Cart Items */
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      background: #f9fafb;
+      border: 1px solid #f3f4f6;
+      border-radius: var(--radius-md);
+    }
+
+    .cart-item-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-top: 2px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-qty {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-qty:hover {
+      background: #f3f4f6;
+    }
+
+    .qty-val {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .btn-del {
+      padding: 6px;
+      font-size: 15px;
+      color: #9ca3af;
+    }
+
+    .btn-del:hover {
+      color: #ef4444;
+    }
+
+    /* Checkout Form */
+    .checkout-form {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .delivery-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .delivery-option {
+      cursor: pointer;
+    }
+
+    .delivery-option input {
+      display: none;
+    }
+
+    .delivery-box {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      color: #4b5563;
+      transition: 0.2s;
+    }
+
+    .delivery-option input:checked + .delivery-box {
+      border-color: var(--brand);
+      background: var(--bg-soft);
+      color: var(--brand);
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 5px;
+    }
+
+    .req {
+      color: #ef4444;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(255, 107, 43, 0.12);
+    }
+
+    .drawer-footer {
+      padding: 16px 20px;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .summary-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .summary-total span:last-child {
+      color: var(--brand);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(255, 107, 43, 0.25);
+      transition: 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--brand-hover);
+    }
+
+    /* Modals */
+    .modal-center {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--mint-bg);
+      color: var(--mint);
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .order-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      overflow-y: auto;
+      max-height: 240px;
+    }
+
+    .order-pre {
+      white-space: pre-wrap;
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.55;
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .btn-copy.copied {
+      background: var(--mint);
+    }
+
+    .modal-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      padding: 10px;
+      border-radius: 10px;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    /* History List */
+    .history-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      font-size: 12.5px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .history-meta {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      margin-bottom: 6px;
+    }
+
+    .history-items {
+      padding-top: 6px;
+      border-top: 1px solid #e5e7eb;
+      color: #4b5563;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-md);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-logo">🛍️</div>
+        <div>
+          <h1 class="brand-title" id="shopNameTitle">ร้าน [ใส่ชื่อร้าน]</h1>
+          <p class="brand-sub">สั่งง่าย ส่งไว สินค้าคุณภาพ</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-history" onclick="openHistoryModal()">
+          <span>📋</span>
+          <span class="hide-mobile">ประวัติสั่งซื้อ</span>
+        </button>
+        <button class="btn-cart-top" onclick="toggleCart(true)">
+          <span>🛒 ตะกร้า</span>
+          <span class="badge-count" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="filter-card">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" oninput="filterProducts()" placeholder="ค้นหาชื่อสินค้าที่ต้องการ..." />
+      </div>
+      <div class="category-tabs" id="categoryTabs"></div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">🔎</div>
+      <p style="font-weight:600; color:#4b5563;">ไม่พบสินค้าที่ค้นหา</p>
+      <button class="btn-reset" onclick="resetFilters()">ดูสินค้าทั้งหมด</button>
+    </div>
+  </main>
+
+  <!-- Mobile Floating Cart -->
+  <div class="mobile-cart-bar hidden" id="mobileFloatingCart">
+    <button class="mobile-cart-btn" onclick="toggleCart(true)">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="badge-count" id="mobileCartCount">0</span>
+        <span>ดูตะกร้าสินค้า</span>
+      </div>
+      <span id="mobileCartTotal">฿0</span>
+    </button>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="overlay hidden" id="cartDrawer" onclick="if(event.target===this) toggleCart(false)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2 class="drawer-title">🛒 ตะกร้าสินค้าของคุณ</h2>
+        <button class="btn-close" onclick="toggleCart(false)">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="section-row">
+          <span class="section-label">รายการที่เลือก</span>
+          <button class="btn-clear hidden" id="clearCartBtn" onclick="clearCart()">ล้างตะกร้า</button>
+        </div>
+        <div class="cart-list" id="cartItemsList"></div>
+
+        <!-- Customer Form -->
+        <div class="checkout-form hidden" id="checkoutFormSection">
+          <span class="section-label">ข้อมูลผู้สั่งซื้อและการจัดส่ง</span>
+
+          <div class="delivery-toggle">
+            <label class="delivery-option">
+              <input type="radio" name="deliveryType" value="จัดส่งตามที่อยู่" checked onchange="toggleAddressField()" />
+              <div class="delivery-box">🚚 จัดส่งตามที่อยู่</div>
+            </label>
+            <label class="delivery-option">
+              <input type="radio" name="deliveryType" value="รับเองที่หน้าร้าน" onchange="toggleAddressField()" />
+              <div class="delivery-box">🏪 รับเองที่หน้าร้าน</div>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>ชื่อ-นามสกุล / ชื่อเล่น <span class="req">*</span></label>
+            <input type="text" id="custName" class="form-control" placeholder="เช่น คุณสมชาย ใจดี" />
+          </div>
+
+          <div class="form-group">
+            <label>เบอร์โทรศัพท์ติดต่อ <span class="req">*</span></label>
+            <input type="tel" id="custPhone" class="form-control" placeholder="เช่น 081-234-5678" />
+          </div>
+
+          <div class="form-group" id="addressBox">
+            <label>ที่อยู่จัดส่ง <span class="req">*</span></label>
+            <textarea id="custAddress" class="form-control" rows="2" placeholder="บ้านเลขที่ ซอย ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+            <input type="text" id="custNote" class="form-control" placeholder="เช่น ฝากไว้ที่ป้อมยาม, ไม่รับช้อนส้อม" />
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer hidden" id="cartFooter">
+        <div class="summary-lines">
+          <div class="summary-line"><span>ค่าสินค้า</span><span id="subtotalText">฿0</span></div>
+          <div class="summary-line"><span>ค่าจัดส่ง</span><span id="shippingText">฿0</span></div>
+          <div class="summary-total"><span>ยอดรวมสุทธิ</span><span id="grandTotalText">฿0</span></div>
+        </div>
+        <button class="btn-submit" id="submitOrderBtn" onclick="submitOrder()">✅ ยืนยันคำสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Modal -->
+  <div class="modal-center hidden" id="summaryModal" onclick="if(event.target===this) closeSummaryModal()">
+    <div class="modal-card">
+      <div>
+        <div class="modal-icon">🎉</div>
+        <h3 class="modal-title">สร้างรายการสั่งซื้อเรียบร้อย!</h3>
+        <p class="modal-sub" id="sheetStatusText">บันทึกข้อมูลลงเครื่องเรียบร้อยแล้ว</p>
+      </div>
+
+      <div class="order-box">
+        <pre class="order-pre" id="orderSummaryText"></pre>
+      </div>
+
+      <button class="btn-copy" id="copyBtn" onclick="copyOrderText()">📋 ก๊อปปี้ข้อความส่งให้แอดมินทางแชท</button>
+
+      <div class="modal-actions-row">
+        <button class="btn-secondary" onclick="downloadOrderTxt()">💾 โหลดไฟล์ใบสั่งซื้อ</button>
+        <button class="btn-secondary" onclick="closeSummaryModal()">ปิดหน้าต่างนี้</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-center hidden" id="historyModal" onclick="if(event.target===this) closeHistoryModal()">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e5e7eb; padding-bottom:10px;">
+        <h3 style="font-size:16px; font-weight:700;">📋 ประวัติคำสั่งซื้อ (ในเครื่องนี้)</h3>
+        <button class="btn-close" onclick="closeHistoryModal()">✕</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">เพิ่มลงตะกร้าแล้ว</div>
+
+  <script>
+    // ==========================================
+    // ตั้งค่าข้อมูลร้านค้าและรายการสินค้า (แก้ไขได้ตรงนี้)
+    // ==========================================
+    const SHOP_CONFIG = {
+      shopName: "ร้าน [ใส่ชื่อร้าน]",
+      shippingFee: 40,          // ค่าจัดส่ง (บาท) ใส่ 0 ถ้าส่งฟรี
+      freeShippingMin: 500,     // ยอดซื้อขั้นต่ำที่ส่งฟรี (ใส่ 0 ถ้าไม่มี)
+      googleSheetsWebhookUrl: "" // ใส่ URL ของ Google Apps Script Web App หากต้องการส่งเข้า Google Sheets
+    };
+
+    // ฟังก์ชันสร้างรูปภาพจำลองอัตโนมัติ (สามารถเปลี่ยนค่า image เป็นลิงก์รูปจริงของร้านได้)
+    function makeProductArt(emoji, bg1, bg2) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + bg1 + '"/><stop offset="100%" stop-color="' + bg2 + '"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="400" height="400" fill="url(#g)"/>' +
+        '<circle cx="200" cy="200" r="120" fill="rgba(255,255,255,0.45)"/>' +
+        '<text x="200" y="225" font-size="110" text-anchor="middle">' + emoji + '</text>' +
+        '</svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const PRODUCTS = [
+      { id: 1, name: "ชาเขียวมัทฉะลาเต้เย็น", price: 65, category: "เครื่องดื่ม", image: makeProductArt("🍵", "#dcfce7", "#bbf7d0") },
+      { id: 2, name: "ครัวซองต์เนยสดฝรั่งเศส", price: 75, category: "เบเกอรี่", image: makeProductArt("🥐", "#fef3c7", "#fde68a") },
+      { id: 3, name: "อเมริกาโน่เย็นคั่วกลาง", price: 55, category: "เครื่องดื่ม", image: makeProductArt("🧋", "#ffedd5", "#fed7aa") },
+      { id: 4, name: "ชีสเค้กหน้าไหม้", price: 110, category: "เบเกอรี่", image: makeProductArt("🍰", "#fce7f3", "#fbcfe8") },
+      { id: 5, name: "เซตคุกกี้โฮมเมด (6 ชิ้น)", price: 149, category: "ของฝาก", image: makeProductArt("🍪", "#e0e7ff", "#c7d2fe") },
+      { id: 6, name: "น้ำส้มคั้นสดแท้ 100%", price: 50, category: "เครื่องดื่ม", image: makeProductArt("🍊", "#fef9c3", "#fef08a") }
+    ];
+
+    // ==========================================
+    // ระบบการทำงานของร้านค้า
+    // ==========================================
+    let cart = JSON.parse(localStorage.getItem('shop_cart')) || [];
+    let selectedCategory = 'ทั้งหมด';
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.title = SHOP_CONFIG.shopName + " - สั่งซื้อสินค้าออนไลน์";
+      document.getElementById('shopNameTitle').textContent = SHOP_CONFIG.shopName;
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+      loadSavedCustomerInfo();
+    });
+
+    function renderCategories() {
+      const categories = ['ทั้งหมด'].concat([...new Set(PRODUCTS.map(function(p) { return p.category; }))]);
+      document.getElementById('categoryTabs').innerHTML = categories.map(function(cat) {
+        const activeClass = selectedCategory === cat ? ' active' : '';
+        return '<button class="cat-btn' + activeClass + '" onclick="selectCategory(\'' + cat + '\')">' + cat + '</button>';
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      filterProducts();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'ทั้งหมด';
+      document.getElementById('searchInput').value = '';
+      renderCategories();
+      filterProducts();
+    }
+
+    function filterProducts() {
+      const kw = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = PRODUCTS.filter(function(p) {
+        const matchCat = selectedCategory === 'ทั้งหมด' || p.category === selectedCategory;
+        const matchText = p.name.toLowerCase().includes(kw) || p.category.toLowerCase().includes(kw);
+        return matchCat && matchText;
+      });
+      renderProducts(filtered);
+    }
+
+    function renderProducts(list) {
+      if (!list) list = PRODUCTS;
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(function(p) {
+        return '<div class="product-card">' +
+          '<div class="product-img-wrap">' +
+            '<img class="product-img" src="' + p.image + '" alt="' + p.name + '" />' +
+            '<span class="product-cat-badge">' + p.category + '</span>' +
+          '</div>' +
+          '<div class="product-body">' +
+            '<h3 class="product-name">' + p.name + '</h3>' +
+            '<div class="product-footer">' +
+              '<span class="product-price">฿' + p.price.toLocaleString() + '</span>' +
+              '<button class="btn-add" onclick="addToCart(' + p.id + ')">+ ใส่ตะกร้า</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function addToCart(id) {
+      const p = PRODUCTS.find(function(x) { return x.id === id; });
+      if (!p) return;
+      const ex = cart.find(function(x) { return x.id === id; });
+      if (ex) {
+        ex.qty += 1;
+      } else {
+        cart.push({ id: p.id, name: p.name, price: p.price, image: p.image, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      showToast('เพิ่ม "' + p.name + '" ลงตะกร้าแล้ว');
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(function(x) { return x.id === id; });
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(function(x) { return x.id !== id; });
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(function(x) { return x.id !== id; });
+      saveCart();
+      updateCartUI();
+    }
+
+    function clearCart() {
+      if (confirm('ต้องการล้างสินค้าทั้งหมดในตะกร้าใช่หรือไม่?')) {
+        cart = [];
+        saveCart();
+        updateCartUI();
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem('shop_cart', JSON.stringify(cart));
+    }
+
+    function calculateTotals() {
+      const subtotal = cart.reduce(function(sum, i) { return sum + (i.price * i.qty); }, 0);
+      const radio = document.querySelector('input[name="deliveryType"]:checked');
+      const deliveryType = radio ? radio.value : 'จัดส่งตามที่อยู่';
+      let shipping = 0;
+      if (deliveryType === 'จัดส่งตามที่อยู่' && subtotal > 0) {
+        shipping = (SHOP_CONFIG.freeShippingMin > 0 && subtotal >= SHOP_CONFIG.freeShippingMin) ? 0 : SHOP_CONFIG.shippingFee;
+      }
+      const totalQty = cart.reduce(function(sum, i) { return sum + i.qty; }, 0);
+      return { subtotal: subtotal, shipping: shipping, grandTotal: subtotal + shipping, totalQty: totalQty };
+    }
+
+    function updateCartUI() {
+      const t = calculateTotals();
+      document.getElementById('headerCartCount').textContent = t.totalQty;
+      document.getElementById('mobileCartCount').textContent = t.totalQty;
+      document.getElementById('mobileCartTotal').textContent = '฿' + t.grandTotal.toLocaleString();
+
+      const mobileBar = document.getElementById('mobileFloatingCart');
+      if (t.totalQty > 0) mobileBar.classList.remove('hidden');
+      else mobileBar.classList.add('hidden');
+
+      const listEl = document.getElementById('cartItemsList');
+      const formSec = document.getElementById('checkoutFormSection');
+      const footSec = document.getElementById('cartFooter');
+      const clearBtn = document.getElementById('clearCartBtn');
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; padding:32px 16px; color:#9ca3af; font-size:14px;"><div style="font-size:32px; margin-bottom:6px;">🛒</div>ยังไม่มีสินค้าในตะกร้า</div>';
+        formSec.classList.add('hidden');
+        footSec.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      formSec.classList.remove('hidden');
+      footSec.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+
+      listEl.innerHTML = cart.map(function(item) {
+        return '<div class="cart-item">' +
+          '<img class="cart-item-img" src="' + item.image + '" alt="' + item.name + '" />' +
+          '<div class="cart-item-info">' +
+            '<div class="cart-item-name">' + item.name + '</div>' +
+            '<div class="cart-item-price">฿' + (item.price * item.qty).toLocaleString() + '</div>' +
+            '<div class="qty-controls">' +
+              '<button class="btn-qty" onclick="changeQty(' + item.id + ', -1)">-</button>' +
+              '<span class="qty-val">' + item.qty + '</span>' +
+              '<button class="btn-qty" onclick="changeQty(' + item.id + ', 1)">+</button>' +
+            '</div>' +
+          '</div>' +
+          '<button class="btn-del" onclick="removeItem(' + item.id + ')" title="ลบรายการ">🗑️</button>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('subtotalText').textContent = '฿' + t.subtotal.toLocaleString();
+      document.getElementById('shippingText').textContent = t.shipping === 0 ? 'ฟรี' : '฿' + t.shipping.toLocaleString();
+      document.getElementById('grandTotalText').textContent = '฿' + t.grandTotal.toLocaleString();
+    }
+
+    function toggleCart(open) {
+      const d = document.getElementById('cartDrawer');
+      if (open) {
+        d.classList.remove('hidden');
+        updateCartUI();
+      } else {
+        d.classList.add('hidden');
+      }
+    }
+
+    function toggleAddressField() {
+      const val = document.querySelector('input[name="deliveryType"]:checked').value;
+      const box = document.getElementById('addressBox');
+      if (val === 'รับเองที่หน้าร้าน') box.classList.add('hidden');
+      else box.classList.remove('hidden');
+      updateCartUI();
+    }
+
+    function loadSavedCustomerInfo() {
+      const saved = JSON.parse(localStorage.getItem('shop_customer'));
+      if (saved) {
+        document.getElementById('custName').value = saved.name || '';
+        document.getElementById('custPhone').value = saved.phone || '';
+        document.getElementById('custAddress').value = saved.address || '';
+      }
+    }
+
+    async function submitOrder() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
+      const address = document.getElementById('custAddress').value.trim();
+      const note = document.getElementById('custNote').value.trim();
+
+      if (!name) return alert('กรุณากรอกชื่อผู้สั่งซื้อ');
+      if (!phone) return alert('กรุณากรอกเบอร์โทรศัพท์ติดต่อ');
+      if (deliveryType === 'จัดส่งตามที่อยู่' && !address) return alert('กรุณากรอกที่อยู่สำหรับจัดส่ง');
+
+      localStorage.setItem('shop_customer', JSON.stringify({ name: name, phone: phone, address: address }));
+
+      const t = calculateTotals();
+      const orderId = 'ORD-' + Date.now().toString().slice(-6);
+      const orderDate = new Date().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+      const itemsText = cart.map(function(item, idx) {
+        return (idx + 1) + '. ' + item.name + ' x' + item.qty + ' = ฿' + (item.price * item.qty).toLocaleString();
+      }).join('\n');
+
+      const shipLabel = t.shipping === 0 ? 'ฟรี' : '฿' + t.shipping.toLocaleString();
+      const locLine = deliveryType === 'จัดส่งตามที่อยู่' ? '📍 ที่อยู่: ' + address : '🏪 รับสินค้าเองที่หน้าร้าน';
+      const noteLine = note ? '\n📝 หมายเหตุ: ' + note : '';
+
+      const summaryText =
+        '🛍️ คำสั่งซื้อใหม่ (' + SHOP_CONFIG.shopName + ')\n' +
+        'เลขออเดอร์: #' + orderId + '\n' +
+        'วันที่: ' + orderDate + '\n' +
+        '----------------------\n' +
+        'รายการสินค้า:\n' + itemsText + '\n' +
+        '----------------------\n' +
+        'ค่าสินค้า: ฿' + t.subtotal.toLocaleString() + '\n' +
+        'ค่าจัดส่ง (' + deliveryType + '): ' + shipLabel + '\n' +
+        '💰 ยอดรวมสุทธิ: ฿' + t.grandTotal.toLocaleString() + '\n' +
+        '----------------------\n' +
+        '👤 ผู้สั่ง: ' + name + '\n' +
+        '📞 โทร: ' + phone + '\n' +
+        locLine + noteLine;
+
+      const orderRecord = {
+        orderId: orderId,
+        orderDate: orderDate,
+        customer: { name: name, phone: phone, deliveryType: deliveryType, address: address, note: note },
+        items: cart.slice(),
+        subtotal: t.subtotal,
+        shipping: t.shipping,
+        grandTotal: t.grandTotal,
+        summaryText: summaryText
+      };
+
+      const history = JSON.parse(localStorage.getItem('shop_orders')) || [];
+      history.unshift(orderRecord);
+      localStorage.setItem('shop_orders', JSON.stringify(history));
+
+      const statusEl = document.getElementById('sheetStatusText');
+      if (SHOP_CONFIG.googleSheetsWebhookUrl) {
+        const btn = document.getElementById('submitOrderBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ กำลังบันทึกออเดอร์...';
+        try {
+          await fetch(SHOP_CONFIG.googleSheetsWebhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderRecord)
+          });
+          statusEl.textContent = '✅ บันทึกข้อมูลส่งไปยังร้านค้า (Google Sheets) เรียบร้อยแล้ว';
+        } catch (e) {
+          statusEl.textContent = '⚠️ บันทึกลงเครื่องแล้ว (กรุณาก๊อปปี้ข้อความส่งแชทให้แอดมิน)';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✅ ยืนยันคำสั่งซื้อ';
+        }
+      } else {
+        statusEl.textContent = 'บันทึกประวัติลงเครื่องแล้ว กดก๊อปปี้ด้านล่างเพื่อส่งให้แอดมินได้เลย';
+      }
+
+      document.getElementById('orderSummaryText').textContent = summaryText;
+      toggleCart(false);
+      document.getElementById('summaryModal').classList.remove('hidden');
+
+      cart = [];
+      saveCart();
+      updateCartUI();
+    }
+
+    function copyOrderText() {
+      const text = document.getElementById('orderSummaryText').textContent;
+      navigator.clipboard.writeText(text).then(function() {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✅ ก๊อปปี้เรียบร้อย! นำไปวางในแชทได้เลย';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.textContent = '📋 ก๊อปปี้ข้อความส่งให้แอดมินทางแชท';
+          btn.classList.remove('copied');
+        }, 3000);
+      });
+    }
+
+    function downloadOrderTxt() {
+      const text = document.getElementById('orderSummaryText').textContent;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'order-' + Date.now() + '.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function closeSummaryModal() {
+      document.getElementById('summaryModal').classList.add('hidden');
+    }
+
+    function openHistoryModal() {
+      const history = JSON.parse(localStorage.getItem('shop_orders')) || [];
+      const listEl = document.getElementById('historyList');
+      if (history.length === 0) {
+        listEl.innerHTML = '<p style="text-align:center; color:#9ca3af; padding:30px 0;">ยังไม่มีประวัติการสั่งซื้อในเครื่องนี้</p>';
+      } else {
+        listEl.innerHTML = history.map(function(ord) {
+          const itemNames = ord.items.map(function(i) { return i.name + ' (x' + i.qty + ')'; }).join(', ');
+          return '<div class="history-card">' +
+            '<div class="history-top"><span>#' + ord.orderId + '</span><span style="color:var(--brand);">฿' + ord.grandTotal.toLocaleString() + '</span></div>' +
+            '<div class="history-meta">' + ord.orderDate + ' • ' + ord.customer.deliveryType + '</div>' +
+            '<div class="history-items">' + itemNames + '</div>' +
+          '</div>';
+        }).join('');
+      }
+      document.getElementById('historyModal').classList.remove('hidden');
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('historyModal').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('show'); }, 2000);
+    }
+  </script>
+</body>
+</html>
