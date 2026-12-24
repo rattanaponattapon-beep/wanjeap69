@@ -71,9 +71,9 @@ const DEF=[
 "S003|น้ำหวาน Sixnine พั้นช์|น้ำหวาน|50|954147909_1507132391480731_8904643106054705510_n.webp",
 "S004|น้ำหวาน Sixnine ลิ้นจี่|น้ำหวาน|50|953654124_2389993761835583_4056990117786612880_n.webp",
 "S005|น้ำหวาน Sixnine ดั้งเดิม|น้ำหวาน|50|952324639_1206842252001072_3272562396808134837_n.webp",
-"K001|ใบกระท่อม (ถุงละ 100 กรัม)|สมุนไพร|20|",
-"K002|ใบกระท่อม (ครึ่งกิโล / 500 กรัม)|สมุนไพร|80|",
-"K003|ใบกระท่อม (1 กิโลกรัม)|สมุนไพร|150|"
+"K001|ใบกระท่อม (ถุงละ 100 กรัม)|สมุนไพร|20|./kratom.jpg",
+"K002|ใบกระท่อม (ครึ่งกิโล / 500 กรัม)|สมุนไพร|80|./kratom.jpg",
+"K003|ใบกระท่อม (1 กิโลกรัม)|สมุนไพร|150|"./kratom.jpg",
 ];let P=JSON.parse(localStorage.getItem("w69_db"))||DEF.map(s=>{const a=s.split("|");return{id:a[0],n:a[1],c:a[2],p:Number(a[3]),img:a[4]}});
 let cart={},cat="ทั้งหมด";
 function init(){const t=document.getElementById("tabs");t.innerHTML="";["ทั้งหมด",...new Set(P.map(x=>x.c))].forEach(c=>{const d=document.createElement("div");d.className="tab"+(cat===c?" active":"");d.textContent=c;d.onclick=()=>{cat=c;init()};t.appendChild(d)});draw()}
