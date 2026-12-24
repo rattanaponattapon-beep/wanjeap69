@@ -71,12 +71,12 @@ const DEF=[
 "S003|น้ำหวาน Sixnine พั้นช์|น้ำหวาน|50|954147909_1507132391480731_8904643106054705510_n.webp",
 "S004|น้ำหวาน Sixnine ลิ้นจี่|น้ำหวาน|50|953654124_2389993761835583_4056990117786612880_n.webp",
 "S005|น้ำหวาน Sixnine ดั้งเดิม|น้ำหวาน|50|952324639_1206842252001072_3272562396808134837_n.webp",
-"K001|ใบกระท่อม (ถุงละ 100 กรัม)|สมุนไพร|20|ชื่อไฟล์รูปใบกระท่อมในGitHub.jpg",
-"K002|ใบกระท่อม (ครึ่งกิโล / 500 กรัม)|สมุนไพร|80|ชื่อไฟล์รูปใบกระท่อมในGitHub.jpg",
-"K003|ใบกระท่อม (1 กิโลกรัม)|สมุนไพร|150|ชื่อไฟล์รูปใบกระท่อมในGitHub.jpg",
+"K001|ใบกระท่อม (ถุงละ 100 กรัม)|สมุนไพร|20|https://wongnai.com",
+"K002|ใบกระท่อม (ครึ่งกิโล / 500 กรัม)|สมุนไพร|80|https://wongnai.com",
+"K003|ใบกระท่อม (1 กิโลกรัม)|สมุนไพร|150|https://wongnai.com",
 "S001|น้ำหวาน Sixnine รสชาเขียว|น้ำหวาน|50|958209106_1491319013180472_5742738987697210321_n.jpg",
 "S002|น้ำหวาน Sixnine รสชาข้าว|น้ำหวาน|50|958775060_1171895025820850_4043317179909231649_n.jpg"
-];let P=JSON.parse(localStorage.getItem("w69_db_v3"))||DEF.map(s=>{const a=s.split("|");return{id:a[0],n:a[1],c:a[2],p:Number(a[3]),img:a[4]}});
+];let P=JSON.parse(localStorage.getItem("w69_db_v4"))||DEF.map(s=>{const a=s.split("|");return{id:a[0],n:a[1],c:a[2],p:Number(a[3]),img:a[4]}});
 let cart={},cat="ทั้งหมด";
 function init(){const t=document.getElementById("tabs");t.innerHTML="";["ทั้งหมด",...new Set(P.map(x=>x.c))].forEach(c=>{const d=document.createElement("div");d.className="tab"+(cat===c?" active":"");d.textContent=c;d.onclick=()=>{cat=c;init()};t.appendChild(d)});draw()}
 function draw(){
@@ -84,7 +84,7 @@ const k=document.getElementById("q").value.toLowerCase(),g=document.getElementBy
 P.filter(x=>(cat==="ทั้งหมด"||x.c===cat)&&x.n.toLowerCase().includes(k)).forEach(x=>{
 const n=cart[x.id]||0,card=document.createElement("div");card.className="card";
 const top=document.createElement("div"),img=document.createElement("img");
-if(x.img)img.src=x.img.startsWith("data:")?x.img:"./"+x.img;
+if(x.img)img.src=(x.img.startsWith("data:")||x.img.startsWith("http"))?x.img:"./"+x.img;
 img.onerror=()=>{img.style.opacity="0.25"};
 const info=document.createElement("div");info.className="info";
 const title=document.createElement("div");title.className="title";title.textContent=x.n;
